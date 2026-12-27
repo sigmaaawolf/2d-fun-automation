@@ -8,9 +8,6 @@ on:
         required: false
         default: "true"
         type: string
-  schedule:
-    # Daily 7:30 PM IST (14:00 UTC) safety auto-sync backup (1-tap Telegram button posts immediately)
-    - cron: "0 14 * * *"
 
 permissions:
   contents: write
