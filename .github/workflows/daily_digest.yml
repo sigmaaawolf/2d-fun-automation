@@ -1,0 +1,26 @@
+name: Daily 2DFunnn Analytics & Comments Digest
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Roz raat 9:30 PM IST (16:00 UTC) Telegram par @2dfunnn report
+    - cron: "0 16 * * *"
+
+jobs:
+  analytics-and-comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Send @2dfunnn Analytics & Comments Digest to Telegram
+        env:
+          SERIES_NAME: "2DFunnn (@2dfunnn)"
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID || '1fSh04uD0SvmSI8g9vuOUs89wToBkgDDw' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python daily_digest.py
